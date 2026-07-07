@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="vi" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đoàn Thành Trọng — Full-Stack Developer & Software Engineer</title>
+  <meta name="description" content="Portfolio cá nhân của Đoàn Thành Trọng — Full-Stack Developer, DevOps Engineer. Chuyên thiết kế kiến trúc phần mềm và triển khai hệ thống phân tán." />
+
+  <!-- ========================= CDN LINKS ========================= -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Custom CSS – chỉ chứa những gì Bootstrap không hỗ trợ -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ==========================================================
+       🔝 NAVBAR – Thanh điều hướng cố định
+       Bootstrap: navbar, navbar-expand-lg, sticky-top, container
+       Custom: navbar-glass (backdrop-filter)
+       ========================================================== -->
+  <nav class="navbar navbar-expand-lg sticky-top navbar-glass" id="mainNav">
+    <div class="container">
+      <!-- 🔧 Logo – Thay đổi text tại đây -->
+      <a class="navbar-brand navbar-brand-gradient fs-5" href="#hero">&lt;TrongDoan /&gt;</a>
+
+      <button class="navbar-toggler border-0" type="button"
+              data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link fw-medium small px-3" href="#about">Giới thiệu</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium small px-3" href="#projects">Dự án</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium small px-3" href="#experience">Kinh nghiệm</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-medium small px-3" href="#contact">Liên hệ</a>
+          </li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <!-- Nút CTA -->
+            <a class="nav-link btn-gradient rounded-pill px-3 py-2 small fw-semibold" href="#contact">
+              <i class="bi bi-send-fill me-1"></i> Kết nối
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ==========================================================
+       🏠 HERO SECTION
+       Bootstrap: min-vh-100, d-flex, align-items-center,
+                  position-relative, overflow-hidden, container,
+                  row, col-lg-6, display-3, fw-bold, lh-1, fs-5
+       Custom: orb (animation), gradient-text, typing-cursor
+       ========================================================== -->
+  <section id="hero" class="min-vh-100 d-flex align-items-center position-relative overflow-hidden">
+    <!-- Nền hiệu ứng Orb (gradient mờ) – custom animation -->
+    <div class="position-absolute top-0 start-0 w-100 h-100 overflow-hidden">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container position-relative z-1">
+      <div class="row align-items-center gy-5">
+        <!-- Cột trái: Text -->
+        <div class="col-lg-6">
+          <!-- Tag trạng thái -->
+          <div class="d-inline-flex align-items-center gap-2 bg-accent-subtle border border-accent-subtle rounded-pill px-3 py-2 mb-3 small fw-semibold text-accent" style="font-family:var(--font-mono)">
+            <span class="pulse-dot"></span>
+            Sẵn sàng nhận dự án mới
+          </div>
+
+          <!-- 🔧 Thay đổi tên & chức danh tại đây -->
+          <h1 class="display-3 fw-bold lh-1 mb-2">
+            Xin chào, tôi là<br />
+            <span class="gradient-text">Đoàn Thành Trọng</span>
+          </h1>
+
+          <!-- Chức danh – JS typing effect sẽ thay đổi nội dung -->
+          <p class="fs-5 text-body-secondary mb-2 typing-cursor">
+            Full-Stack Developer &amp; Software Engineer
+          </p>
+
+          <p class="text-body-tertiary mb-4" style="max-width:520px">
+            Thiết kế kiến trúc phần mềm tối ưu, xây dựng hệ thống có khả năng mở rộng cao và trải nghiệm người dùng mượt mà.
+          </p>
+
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#projects" class="btn btn-gradient rounded-pill px-4 py-2 fw-bold">
+              <i class="bi bi-rocket-takeoff-fill me-2"></i>Xem Dự Án
+            </a>
+            <a href="#contact" class="btn btn-outline-accent rounded-pill px-4 py-2 fw-semibold">
+              <i class="bi bi-chat-dots me-2"></i>Liên Hệ
+            </a>
+          </div>
+        </div>
+
+        <!-- Cột phải: Code block minh hoạ -->
+        <div class="col-lg-6">
+          <div class="bg-body-tertiary border rounded-4 overflow-hidden shadow-lg">
+            <!-- Header 3 chấm -->
+            <div class="d-flex align-items-center gap-2 px-3 py-2 border-bottom" style="background:rgba(0,0,0,0.3)">
+              <span class="code-dot code-dot-red"></span>
+              <span class="code-dot code-dot-yellow"></span>
+              <span class="code-dot code-dot-green"></span>
+            </div>
+            <!-- Code body -->
+            <div class="code-body px-4 py-3 small lh-lg" style="font-family:var(--font-mono)">
+              <span class="comment">// developer.config.js</span><br />
+              <span class="keyword">const</span> <span class="prop">developer</span> <span class="bracket">=</span> <span class="bracket">{</span><br />
+              &nbsp;&nbsp;<span class="prop">name</span>: <span class="string">"Đoàn Thành Trọng"</span>,<br />
+              &nbsp;&nbsp;<span class="prop">role</span>: <span class="string">"Full-Stack Developer"</span>,<br />
+              &nbsp;&nbsp;<span class="prop">skills</span>: <span class="bracket">[</span><span class="string">"Node.js"</span>, <span class="string">"Java"</span>, <span class="string">"Docker"</span>, <span class="string">"AWS"</span><span class="bracket">]</span>,<br />
+              &nbsp;&nbsp;<span class="prop">passion</span>: <span class="string">"Building scalable systems"</span>,<br />
+              &nbsp;&nbsp;<span class="prop">focus</span>: <span class="string">"Clean Architecture &amp; DevOps"</span>,<br />
+              &nbsp;&nbsp;<span class="prop">coffee</span>: <span class="keyword">Infinity</span>,<br />
+              <span class="bracket">}</span>;<br /><br />
+              <span class="keyword">export default</span> <span class="prop">developer</span>;
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- ==========================================================
+       👤 ABOUT ME & TECH STACK
+       Bootstrap: container, row, col-lg-*, text-center, mb-5,
+                  display-6, fw-bold, text-body-secondary, fs-5,
+                  bg-body-tertiary, border, rounded-4, p-3
+       Custom: gradient-text (stat-number), tech-badge hover,
+               section-label
+       ========================================================== -->
+  <section id="about" class="py-5">
+    <div class="container">
+      <!-- Tiêu đề Section -->
+      <div class="text-center mb-5 fade-up">
+        <div class="d-inline-flex align-items-center gap-2 text-accent text-uppercase fw-semibold small mb-2 section-label" style="letter-spacing:2px;font-family:var(--font-mono)">
+          Giới thiệu
+        </div>
+        <h2 class="display-6 fw-bold mb-2">Về Bản Thân & Kỹ Năng</h2>
+        <p class="text-body-secondary fs-6 mx-auto" style="max-width:600px">
+          Một cái nhìn tổng quan về con đường phát triển sự nghiệp và bộ công cụ mà tôi sử dụng hàng ngày.
+        </p>
+      </div>
+
+      <div class="row gy-5 align-items-start">
+        <!-- Cột trái: Giới thiệu bản thân -->
+        <div class="col-lg-5 fade-up">
+          <!-- 🔧 Chỉnh sửa nội dung giới thiệu tại đây -->
+          <p class="text-body-secondary fs-6 lh-lg">
+            Tôi là sinh viên ngành <strong class="text-accent">Công nghệ Thông tin / Kỹ thuật Phần mềm</strong>,
+            đam mê mãnh liệt với <strong class="text-accent">Full-Stack Development</strong>,
+            <strong class="text-accent">DevOps</strong> và các hệ thống phân tán quy mô lớn.
+          </p>
+          <p class="text-body-secondary fs-6 lh-lg">
+            Tôi tin rằng phần mềm tốt không chỉ là code chạy được — mà phải có
+            <strong class="text-accent">kiến trúc sạch</strong>,
+            <strong class="text-accent">khả năng mở rộng</strong> và
+            <strong class="text-accent">trải nghiệm người dùng tuyệt vời</strong>.
+            Mỗi dự án là một cơ hội để áp dụng Design Patterns, tối ưu hiệu năng và học công nghệ mới.
+          </p>
+
+          <!-- Stats nhanh -->
+          <div class="row g-3 mt-4">
+            <div class="col-4">
+              <div class="bg-body-tertiary border rounded-4 p-3 text-center hover-lift">
+                <div class="stat-number fs-3 fw-bold">4+</div>
+                <div class="text-body-tertiary small">Dự án lớn</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="bg-body-tertiary border rounded-4 p-3 text-center hover-lift">
+                <div class="stat-number fs-3 fw-bold">10+</div>
+                <div class="text-body-tertiary small">Công nghệ</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="bg-body-tertiary border rounded-4 p-3 text-center hover-lift">
+                <div class="stat-number fs-3 fw-bold">∞</div>
+                <div class="text-body-tertiary small">Đam mê</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Tech Stack badges -->
+        <div class="col-lg-7 fade-up">
+          <!-- 🔧 Thêm / Xoá / Sửa các công nghệ bên dưới -->
+
+          <!-- Frontend -->
+          <div class="mb-4">
+            <div class="text-body-tertiary text-uppercase small fw-semibold mb-2" style="letter-spacing:1.5px;font-family:var(--font-mono)">
+              <i class="bi bi-palette me-2"></i>Frontend
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="tech-badge d-inline-flex align-items-center gap-2 bg-body-tertiary border rounded-pill px-3 py-2 small"><i class="bi bi-filetype-html text-accent"></i> HTML5 / CSS3</span>
+              <span class="tech-badge d-inline-flex align-items-center gap-2 bg-body-tertiary border rounded-pill px-3 py-2 small"><i class="bi bi-filetype-js text-accent"></i> JavaScript</span>
+              <span class="tech-badge d-inline-flex align-items-center gap-2 bg-body-tertiary border rounded-pill px-3 py-2 small"><i class="bi bi-window-stack text-accent"></i> JavaFX</span>
+              <span class="tech-badge d-inline-flex align-items-center gap-2 bg-body-tertiary border rounded-pill px-3 py-2 small"><i class="bi bi-bootstrap text-accent"></i> Bootstrap 5</span>
+            </div>
+          </div>
+
+          <!-- Backend & Database -->
+          <div class="mb-4">
+            <div class="text-body-tertiary text-uppercase small fw-semibold mb-2" style="letter-spacing:1.5px;font-family:var(--font-mono)">
+              <i class="bi bi-server me-2"></i>Backend & Database
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="tech-badge d-inline-flex align-items-center gap-2 bg-body-tertiary border rounded-pill px-3 py-2 small"><i class="bi bi-diagram-3 text-accent"></i> Node.js (Express)</span>
+              <span class="tech-badge d-inline-flex align-items-center gap-2 bg-body-tertiary border rounded-pill px-3 py-2 small"><i class="bi bi-window-desktop text-accent"></i> C# WinForms</span>
+              <span class="tech-badge d-inline-flex align-items-center gap-2 bg-body-tertiary border rounded-pill px-3 py-2 small"><i class="bi bi-cup-hot text-accent"></i> Java</span>
+              <span class="tech-badge d-inline-flex align-items-center gap-2 bg-body-tertiary border rounded-pill px-3 py-2 small"><i class="bi bi-filetype-py text-accent"></i> Python</span>
+              <span class="tech-badge d-inline-flex align-items-center gap-2 bg-body-tertiary border rounded-pill px-3 py-2 small"><i class="bi bi-database text-accent"></i> MongoDB</span>
+            </div>
+          </div>
+
+          <!-- DevOps & Cloud -->
+          <div>
+            <div class="text-body-tertiary text-uppercase small fw-semibold mb-2" style="letter-spacing:1.5px;font-family:var(--font-mono)">
+              <i class="bi bi-cloud me-2"></i>DevOps & Cloud
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="tech-badge d-inline-flex align-items-center gap-2 bg-body-tertiary border rounded-pill px-3 py-2 small"><i class="bi bi-cloud-arrow-up text-accent"></i> AWS (EC2, S3, IAM)</span>
+              <span class="tech-badge d-inline-flex align-items-center gap-2 bg-body-tertiary border rounded-pill px-3 py-2 small"><i class="bi bi-box-seam text-accent"></i> Docker</span>
+              <span class="tech-badge d-inline-flex align-items-center gap-2 bg-body-tertiary border rounded-pill px-3 py-2 small"><i class="bi bi-boxes text-accent"></i> Docker Swarm</span>
+              <span class="tech-badge d-inline-flex align-items-center gap-2 bg-body-tertiary border rounded-pill px-3 py-2 small"><i class="bi bi-hdd-network text-accent"></i> Nginx</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- ==========================================================
+       🚀 PROJECTS – Dự Án Nổi Bật
+       Bootstrap: container, row, col-md-6, card, card-body,
+                  badge, rounded-pill, d-flex, flex-wrap, gap-*
+       Custom: filter-btn, project-card hover, project-col filter,
+               project-img gradient, project-overlay, project-tag
+       ========================================================== -->
+  <section id="projects" class="py-5">
+    <div class="container">
+      <!-- Tiêu đề -->
+      <div class="text-center mb-4 fade-up">
+        <div class="d-inline-flex align-items-center gap-2 text-accent text-uppercase fw-semibold small mb-2 section-label" style="letter-spacing:2px;font-family:var(--font-mono)">
+          Dự Án
+        </div>
+        <h2 class="display-6 fw-bold mb-2">Sản Phẩm Nổi Bật</h2>
+        <p class="text-body-secondary fs-6 mx-auto" style="max-width:600px">
+          Một số dự án tiêu biểu thể hiện khả năng thiết kế hệ thống, lập trình và triển khai của tôi.
+        </p>
+      </div>
+
+      <!-- Nút Filter – JS sẽ xử lý data-filter -->
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-5 fade-up" id="filterBtns">
+        <button class="filter-btn active rounded-pill px-3 py-2 small fw-medium" data-filter="all">
+          <i class="bi bi-grid-3x3-gap-fill me-1"></i> Tất cả
+        </button>
+        <button class="filter-btn rounded-pill px-3 py-2 small fw-medium" data-filter="backend">
+          <i class="bi bi-cpu me-1"></i> Backend / DevOps
+        </button>
+        <button class="filter-btn rounded-pill px-3 py-2 small fw-medium" data-filter="game-web">
+          <i class="bi bi-joystick me-1"></i> Game / Web
+        </button>
+      </div>
+
+      <!-- 🔧 PROJECT CARDS – Thêm/sửa dự án tại đây.
+           Mỗi card có data-category cho JS filter: "backend" hoặc "game-web" -->
+      <div class="row g-4" id="projectGrid">
+
+        <!-- Project 1: iBanking SOA System -->
+        <div class="col-md-6 project-col visible" data-category="backend">
+          <div class="card bg-body-tertiary border rounded-4 overflow-hidden h-100 project-card">
+            <div class="position-relative overflow-hidden">
+              <div class="project-img grad-1 d-flex align-items-center justify-content-center fs-1 text-white-50">
+                <i class="bi bi-bank2"></i>
+              </div>
+              <div class="project-overlay position-absolute"></div>
+            </div>
+            <div class="card-body d-flex flex-column p-4">
+              <h5 class="card-title fw-bold mb-2">iBanking SOA System</h5>
+              <p class="card-text text-body-secondary small flex-grow-1">
+                Hệ thống ngân hàng điện tử được xây dựng theo kiến trúc <strong>Microservices (SOA)</strong>.
+                Tích hợp <strong>LLM Middleware</strong> để hỗ trợ giao dịch thông minh, xác thực đa tầng
+                và quản lý tài khoản. Giao tiếp qua REST API và Message Queue.
+              </p>
+              <div class="d-flex flex-wrap gap-1 mt-2">
+                <span class="badge rounded-pill project-tag small">Node.js</span>
+                <span class="badge rounded-pill project-tag small">Microservices</span>
+                <span class="badge rounded-pill project-tag small">MongoDB</span>
+                <span class="badge rounded-pill project-tag small">LLM</span>
+                <span class="badge rounded-pill project-tag small">REST API</span>
+              </div>
+              <div class="d-flex gap-3 mt-3 pt-3 border-top">
+                <a href="#" target="_blank" class="project-link d-inline-flex align-items-center gap-1 small fw-semibold">
+                  <i class="bi bi-github"></i> Source Code
+                </a>
+                <a href="#" target="_blank" class="project-link d-inline-flex align-items-center gap-1 small fw-semibold">
+                  <i class="bi bi-box-arrow-up-right"></i> Xem chi tiết
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Demon Slayer 2D RPG -->
+        <div class="col-md-6 project-col visible" data-category="game-web">
+          <div class="card bg-body-tertiary border rounded-4 overflow-hidden h-100 project-card">
+            <div class="position-relative overflow-hidden">
+              <div class="project-img grad-2 d-flex align-items-center justify-content-center fs-1 text-white-50">
+                <i class="bi bi-controller"></i>
+              </div>
+              <div class="project-overlay position-absolute"></div>
+            </div>
+            <div class="card-body d-flex flex-column p-4">
+              <h5 class="card-title fw-bold mb-2">Demon Slayer 2D RPG</h5>
+              <p class="card-text text-body-secondary small flex-grow-1">
+                Game nhập vai 2D lấy cảm hứng từ Kimetsu no Yaiba, viết bằng <strong>Java/JavaFX</strong>.
+                Áp dụng triệt để các <strong>Design Patterns</strong>: Strategy (hệ chiến đấu), Singleton
+                (game manager), Factory (tạo quái vật), Template Method (vòng đời nhân vật).
+              </p>
+              <div class="d-flex flex-wrap gap-1 mt-2">
+                <span class="badge rounded-pill project-tag small">Java</span>
+                <span class="badge rounded-pill project-tag small">JavaFX</span>
+                <span class="badge rounded-pill project-tag small">Design Patterns</span>
+                <span class="badge rounded-pill project-tag small">OOP</span>
+              </div>
+              <div class="d-flex gap-3 mt-3 pt-3 border-top">
+                <a href="#" target="_blank" class="project-link d-inline-flex align-items-center gap-1 small fw-semibold">
+                  <i class="bi bi-github"></i> Source Code
+                </a>
+                <a href="#" target="_blank" class="project-link d-inline-flex align-items-center gap-1 small fw-semibold">
+                  <i class="bi bi-box-arrow-up-right"></i> Xem chi tiết
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Software Deployment Automation -->
+        <div class="col-md-6 project-col visible" data-category="backend">
+          <div class="card bg-body-tertiary border rounded-4 overflow-hidden h-100 project-card">
+            <div class="position-relative overflow-hidden">
+              <div class="project-img grad-3 d-flex align-items-center justify-content-center fs-1 text-white-50">
+                <i class="bi bi-cloud-arrow-up"></i>
+              </div>
+              <div class="project-overlay position-absolute"></div>
+            </div>
+            <div class="card-body d-flex flex-column p-4">
+              <h5 class="card-title fw-bold mb-2">Software Deployment Automation</h5>
+              <p class="card-text text-body-secondary small flex-grow-1">
+                Hệ thống triển khai phần mềm tự động hoá toàn bộ pipeline từ build,
+                test đến deploy. Sử dụng <strong>Terraform</strong> để quản lý hạ tầng dạng code (IaC),
+                <strong>Docker Swarm</strong> cho orchestration và <strong>AWS</strong> làm nền tảng cloud.
+              </p>
+              <div class="d-flex flex-wrap gap-1 mt-2">
+                <span class="badge rounded-pill project-tag small">Terraform</span>
+                <span class="badge rounded-pill project-tag small">Docker Swarm</span>
+                <span class="badge rounded-pill project-tag small">AWS EC2</span>
+                <span class="badge rounded-pill project-tag small">Nginx</span>
+                <span class="badge rounded-pill project-tag small">CI/CD</span>
+              </div>
+              <div class="d-flex gap-3 mt-3 pt-3 border-top">
+                <a href="#" target="_blank" class="project-link d-inline-flex align-items-center gap-1 small fw-semibold">
+                  <i class="bi bi-github"></i> Source Code
+                </a>
+                <a href="#" target="_blank" class="project-link d-inline-flex align-items-center gap-1 small fw-semibold">
+                  <i class="bi bi-box-arrow-up-right"></i> Xem chi tiết
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4: Sports Blog -->
+        <div class="col-md-6 project-col visible" data-category="game-web">
+          <div class="card bg-body-tertiary border rounded-4 overflow-hidden h-100 project-card">
+            <div class="position-relative overflow-hidden">
+              <div class="project-img grad-4 d-flex align-items-center justify-content-center fs-1 text-white-50">
+                <i class="bi bi-trophy"></i>
+              </div>
+              <div class="project-overlay position-absolute"></div>
+            </div>
+            <div class="card-body d-flex flex-column p-4">
+              <h5 class="card-title fw-bold mb-2">Sports Blog — Thế Giới Thể Thao</h5>
+              <p class="card-text text-body-secondary small flex-grow-1">
+                Nền tảng blog chia sẻ tin tức và phân tích chuyên sâu về bóng đá, bóng rổ
+                và fitness. Phát triển với <strong>Node.js + Express</strong> ở backend,
+                giao diện responsive bằng <strong>Bootstrap 5</strong> và lưu trữ trên <strong>MongoDB</strong>.
+              </p>
+              <div class="d-flex flex-wrap gap-1 mt-2">
+                <span class="badge rounded-pill project-tag small">Node.js</span>
+                <span class="badge rounded-pill project-tag small">Express</span>
+                <span class="badge rounded-pill project-tag small">MongoDB</span>
+                <span class="badge rounded-pill project-tag small">Bootstrap 5</span>
+              </div>
+              <div class="d-flex gap-3 mt-3 pt-3 border-top">
+                <a href="#" target="_blank" class="project-link d-inline-flex align-items-center gap-1 small fw-semibold">
+                  <i class="bi bi-github"></i> Source Code
+                </a>
+                <a href="#" target="_blank" class="project-link d-inline-flex align-items-center gap-1 small fw-semibold">
+                  <i class="bi bi-box-arrow-up-right"></i> Xem chi tiết
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /projectGrid -->
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- ==========================================================
+       📅 EXPERIENCE & TIMELINE
+       Bootstrap: container, row, col-lg-8, bg-body-tertiary,
+                  border, rounded-4, p-4, small, fw-bold
+       Custom: timeline (vertical line), timeline-dot, hover-slide
+       ========================================================== -->
+  <section id="experience" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5 fade-up">
+        <div class="d-inline-flex align-items-center gap-2 text-accent text-uppercase fw-semibold small mb-2 section-label" style="letter-spacing:2px;font-family:var(--font-mono)">
+          Kinh Nghiệm
+        </div>
+        <h2 class="display-6 fw-bold mb-2">Hành Trình Phát Triển</h2>
+        <p class="text-body-secondary fs-6 mx-auto" style="max-width:600px">
+          Quá trình học tập, nghiên cứu và hoàn thành các đồ án qua từng giai đoạn.
+        </p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <!-- 🔧 TIMELINE ITEMS – Thêm/sửa mốc thời gian tại đây -->
+          <div class="timeline fade-up">
+
+            <div class="timeline-item position-relative pb-5">
+              <div class="timeline-dot"></div>
+              <div class="bg-body-tertiary border rounded-4 p-4 hover-slide">
+                <div class="text-accent small fw-semibold" style="letter-spacing:1px;font-family:var(--font-mono)">2024 — Final Project</div>
+                <h5 class="fw-bold mt-1 mb-1">iBanking SOA System</h5>
+                <div class="text-accent-secondary small fw-medium mb-2">
+                  <i class="bi bi-building me-1"></i> Đồ Án Tốt Nghiệp — Kiến Trúc Phần Mềm
+                </div>
+                <p class="text-body-secondary small mb-0">
+                  Thiết kế và triển khai hệ thống ngân hàng điện tử theo kiến trúc Microservices.
+                  Tích hợp LLM Middleware để xử lý yêu cầu giao dịch thông minh. Đạt kết quả xuất sắc
+                  về hiệu năng và khả năng mở rộng hệ thống.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item position-relative pb-5">
+              <div class="timeline-dot"></div>
+              <div class="bg-body-tertiary border rounded-4 p-4 hover-slide">
+                <div class="text-accent small fw-semibold" style="letter-spacing:1px;font-family:var(--font-mono)">2024 — Midterm Project</div>
+                <h5 class="fw-bold mt-1 mb-1">Software Deployment Automation</h5>
+                <div class="text-accent-secondary small fw-medium mb-2">
+                  <i class="bi bi-building me-1"></i> Đồ Án Giữa Kỳ — DevOps & Cloud
+                </div>
+                <p class="text-body-secondary small mb-0">
+                  Xây dựng pipeline CI/CD tự động hoá hoàn toàn quy trình triển khai ứng dụng
+                  lên AWS sử dụng Terraform, Docker Swarm và Nginx. Giảm 80% thời gian deploy thủ công.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item position-relative pb-5">
+              <div class="timeline-dot"></div>
+              <div class="bg-body-tertiary border rounded-4 p-4 hover-slide">
+                <div class="text-accent small fw-semibold" style="letter-spacing:1px;font-family:var(--font-mono)">2023 — Lab Project</div>
+                <h5 class="fw-bold mt-1 mb-1">Demon Slayer 2D RPG Game</h5>
+                <div class="text-accent-secondary small fw-medium mb-2">
+                  <i class="bi bi-building me-1"></i> Đồ Án Môn Học — Lập Trình Hướng Đối Tượng
+                </div>
+                <p class="text-body-secondary small mb-0">
+                  Phát triển game nhập vai 2D bằng Java/JavaFX, áp dụng 4+ Design Patterns.
+                  Hệ thống chiến đấu phong phú, quản lý tài nguyên game hiệu quả và giao diện đồ hoạ mượt mà.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item position-relative pb-5">
+              <div class="timeline-dot"></div>
+              <div class="bg-body-tertiary border rounded-4 p-4 hover-slide">
+                <div class="text-accent small fw-semibold" style="letter-spacing:1px;font-family:var(--font-mono)">2023 — Lab Project</div>
+                <h5 class="fw-bold mt-1 mb-1">Sports Blog — Thế Giới Thể Thao</h5>
+                <div class="text-accent-secondary small fw-medium mb-2">
+                  <i class="bi bi-building me-1"></i> Đồ Án Môn Học — Phát Triển Web
+                </div>
+                <p class="text-body-secondary small mb-0">
+                  Xây dựng nền tảng blog full-stack chia sẻ tin tức thể thao. Thực hành CRUD operations,
+                  authentication, responsive design và quản lý dữ liệu với MongoDB.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item position-relative">
+              <div class="timeline-dot"></div>
+              <div class="bg-body-tertiary border rounded-4 p-4 hover-slide">
+                <div class="text-accent small fw-semibold" style="letter-spacing:1px;font-family:var(--font-mono)">2022 — Bắt đầu</div>
+                <h5 class="fw-bold mt-1 mb-1">Nhập môn lập trình & Nền tảng CNTT</h5>
+                <div class="text-accent-secondary small fw-medium mb-2">
+                  <i class="bi bi-mortarboard me-1"></i> Đại học — Năm nhất
+                </div>
+                <p class="text-body-secondary small mb-0">
+                  Bước chân vào thế giới lập trình với C/C++, nắm vững tư duy thuật toán,
+                  cấu trúc dữ liệu và các nguyên lý cơ bản của khoa học máy tính.
+                </p>
+              </div>
+            </div>
+
+          </div><!-- /timeline -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider" />
+
+  <!-- ==========================================================
+       📨 CONTACT FORM
+       Bootstrap: container, row, col-lg-*, form-control,
+                  form-label, btn, alert, rounded-4, p-4,
+                  bg-body-tertiary, bg-body-secondary, border
+       Custom: form-control:focus (accent glow), alert-success-custom,
+               contact-info-icon, btn-gradient
+       ========================================================== -->
+  <section id="contact" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5 fade-up">
+        <div class="d-inline-flex align-items-center gap-2 text-accent text-uppercase fw-semibold small mb-2 section-label" style="letter-spacing:2px;font-family:var(--font-mono)">
+          Liên Hệ
+        </div>
+        <h2 class="display-6 fw-bold mb-2">Kết Nối Với Tôi</h2>
+        <p class="text-body-secondary fs-6 mx-auto" style="max-width:600px">
+          Bạn có ý tưởng hay muốn hợp tác? Hãy gửi tin nhắn, tôi sẽ phản hồi sớm nhất có thể.
+        </p>
+      </div>
+
+      <div class="row g-5 justify-content-center">
+        <!-- Cột trái: Form -->
+        <div class="col-lg-7 fade-up">
+          <div class="bg-body-tertiary border rounded-4 p-4 p-md-5 shadow-lg">
+            <!-- Alert thành công (ẩn mặc định) -->
+            <div class="alert alert-success-custom d-none mb-4 rounded-4 fw-medium" id="successAlert" role="alert">
+              <i class="bi bi-check-circle-fill me-2"></i>
+              <strong>Gửi tin nhắn thành công!</strong> Cảm ơn bạn, tôi sẽ phản hồi trong thời gian sớm nhất.
+            </div>
+
+            <form id="contactForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="inputName" class="form-label fw-semibold small">Họ tên</label>
+                  <input type="text" class="form-control rounded-3 py-2 px-3" id="inputName"
+                         placeholder="Nguyễn Văn A" required />
+                </div>
+                <div class="col-md-6">
+                  <label for="inputEmail" class="form-label fw-semibold small">Email</label>
+                  <input type="email" class="form-control rounded-3 py-2 px-3" id="inputEmail"
+                         placeholder="email@example.com" required />
+                </div>
+                <div class="col-12">
+                  <label for="inputSubject" class="form-label fw-semibold small">Tiêu đề</label>
+                  <input type="text" class="form-control rounded-3 py-2 px-3" id="inputSubject"
+                         placeholder="Hợp tác dự án / Trao đổi công nghệ..." required />
+                </div>
+                <div class="col-12">
+                  <label for="inputMessage" class="form-label fw-semibold small">Nội dung</label>
+                  <textarea class="form-control rounded-3 py-2 px-3" id="inputMessage" rows="5"
+                            placeholder="Viết tin nhắn của bạn tại đây..." required></textarea>
+                </div>
+                <div class="col-12 mt-4">
+                  <button type="submit" class="btn btn-gradient rounded-pill w-100 py-2 fs-6 fw-bold">
+                    <i class="bi bi-send-fill me-2"></i>Gửi Tin Nhắn
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Cột phải: Thông tin liên hệ -->
+        <div class="col-lg-4 fade-up">
+          <div class="d-flex flex-column gap-3">
+            <!-- 🔧 Thay đổi thông tin liên hệ thực tế tại đây -->
+            <div class="d-flex align-items-center gap-3 bg-body-secondary border rounded-4 p-3 hover-slide">
+              <div class="contact-info-icon d-flex align-items-center justify-content-center bg-accent-subtle rounded-3 text-accent fs-5">
+                <i class="bi bi-envelope-fill"></i>
+              </div>
+              <div>
+                <h6 class="fw-semibold small mb-0">Email</h6>
+                <p class="text-body-secondary small mb-0">trongdoan.dev@gmail.com</p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 bg-body-secondary border rounded-4 p-3 hover-slide">
+              <div class="contact-info-icon d-flex align-items-center justify-content-center bg-accent-subtle rounded-3 text-accent fs-5">
+                <i class="bi bi-github"></i>
+              </div>
+              <div>
+                <h6 class="fw-semibold small mb-0">GitHub</h6>
+                <p class="text-body-secondary small mb-0">github.com/trongdoan0919</p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 bg-body-secondary border rounded-4 p-3 hover-slide">
+              <div class="contact-info-icon d-flex align-items-center justify-content-center bg-accent-subtle rounded-3 text-accent fs-5">
+                <i class="bi bi-linkedin"></i>
+              </div>
+              <div>
+                <h6 class="fw-semibold small mb-0">LinkedIn</h6>
+                <p class="text-body-secondary small mb-0">linkedin.com/in/trongdoan</p>
+              </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3 bg-body-secondary border rounded-4 p-3 hover-slide">
+              <div class="contact-info-icon d-flex align-items-center justify-content-center bg-accent-subtle rounded-3 text-accent fs-5">
+                <i class="bi bi-geo-alt-fill"></i>
+              </div>
+              <div>
+                <h6 class="fw-semibold small mb-0">Địa điểm</h6>
+                <p class="text-body-secondary small mb-0">Việt Nam</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ==========================================================
+       🔻 FOOTER
+       Bootstrap: bg-body-secondary, border-top, py-4, container,
+                  row, col-md-4, text-center, text-body-secondary,
+                  small, d-inline-flex, align-items-center,
+                  justify-content-center, rounded-3, text-decoration-none
+       Custom: social-icon hover, navbar-brand-gradient
+       ========================================================== -->
+  <footer class="bg-body-secondary border-top py-4">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-4 text-center text-md-start">
+          <span class="navbar-brand-gradient fw-bold">
+            &lt;TrongDoan /&gt;
+          </span>
+        </div>
+        <div class="col-md-4 text-center">
+          <!-- 🔧 Thay link mạng xã hội thực tế tại đây -->
+          <div class="d-flex justify-content-center gap-2">
+            <a href="https://github.com/trongdoan0919" target="_blank" aria-label="GitHub"
+               class="social-icon d-inline-flex align-items-center justify-content-center bg-body-tertiary border rounded-3 text-body-secondary text-decoration-none fs-5"
+               style="width:44px;height:44px">
+              <i class="bi bi-github"></i>
+            </a>
+            <a href="#" target="_blank" aria-label="LinkedIn"
+               class="social-icon d-inline-flex align-items-center justify-content-center bg-body-tertiary border rounded-3 text-body-secondary text-decoration-none fs-5"
+               style="width:44px;height:44px">
+              <i class="bi bi-linkedin"></i>
+            </a>
+            <a href="mailto:trongdoan.dev@gmail.com" aria-label="Email"
+               class="social-icon d-inline-flex align-items-center justify-content-center bg-body-tertiary border rounded-3 text-body-secondary text-decoration-none fs-5"
+               style="width:44px;height:44px">
+              <i class="bi bi-envelope-fill"></i>
+            </a>
+            <a href="#" target="_blank" aria-label="Facebook"
+               class="social-icon d-inline-flex align-items-center justify-content-center bg-body-tertiary border rounded-3 text-body-secondary text-decoration-none fs-5"
+               style="width:44px;height:44px">
+              <i class="bi bi-facebook"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-md-4 text-center text-md-end">
+          <small class="text-body-secondary">
+            &copy; 2026 Đoàn Thành Trọng. All rights reserved.
+          </small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- Nút quay lại đầu trang -->
+  <button class="back-to-top d-flex align-items-center justify-content-center rounded-3 fs-5" id="backToTop" aria-label="Back to top">
+    <i class="bi bi-chevron-up"></i>
+  </button>
+
+
+  <!-- ========================= JS CDN ========================= -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>

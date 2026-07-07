@@ -1,0 +1,490 @@
+/* ==================================================================
+   📌 CUSTOM CSS – Chỉ chứa những gì Bootstrap 5 KHÔNG hỗ trợ
+   Mọi layout, spacing, color, border-radius… đều dùng Bootstrap
+   utility classes trực tiếp trong HTML.
+   ================================================================== */
+
+/* ===========================================
+   1. GHI ĐÈ BIẾN BOOTSTRAP – Custom Dark Theme
+   Thay đổi bảng màu toàn cục tại đây.
+   =========================================== */
+[data-bs-theme="dark"] {
+  --bs-body-bg: #0a0e17;
+  --bs-body-bg-rgb: 10, 14, 23;
+  --bs-secondary-bg: #111827;
+  --bs-secondary-bg-rgb: 17, 24, 39;
+  --bs-tertiary-bg: #1a1f2e;
+  --bs-tertiary-bg-rgb: 26, 31, 46;
+  --bs-body-color: #f1f5f9;
+  --bs-body-color-rgb: 241, 245, 249;
+  --bs-secondary-color: rgba(148, 163, 184, 1);
+  --bs-secondary-color-rgb: 148, 163, 184;
+  --bs-tertiary-color: rgba(100, 116, 139, 1);
+  --bs-border-color: rgba(148, 163, 184, 0.1);
+  --bs-border-color-translucent: rgba(148, 163, 184, 0.1);
+}
+
+/* 🔧 Biến accent riêng cho Portfolio – thay đổi màu nhấn tại đây */
+:root {
+  --accent: #06d6a0;
+  --accent-rgb: 6, 214, 160;
+  --accent-secondary: #818cf8;
+  --accent-blue: #38bdf8;
+  --accent-pink: #f472b6;
+  --gradient-primary: linear-gradient(135deg, #06d6a0, #38bdf8);
+  --gradient-hero: linear-gradient(135deg, #06d6a0, #818cf8, #38bdf8);
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* ===========================================
+   2. BASE – Scroll, Font, Selection, Scrollbar
+   =========================================== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  line-height: 1.7;
+}
+
+::selection {
+  background: rgba(var(--accent-rgb), 0.3);
+  color: #fff;
+}
+
+/* Thanh cuộn custom – chỉ WebKit */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bs-body-bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+/* ===========================================
+   3. GRADIENT TEXT & BUTTONS
+   Bootstrap không hỗ trợ gradient-clip text
+   =========================================== */
+.gradient-text,
+.navbar-brand-gradient,
+.stat-number {
+  background: var(--gradient-hero);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navbar-brand-gradient {
+  font-family: var(--font-mono);
+  background: var(--gradient-primary);
+}
+
+.stat-number {
+  background: var(--gradient-primary);
+}
+
+/* Nút gradient – không có trong Bootstrap */
+.btn-gradient {
+  background: var(--gradient-primary);
+  color: var(--bs-body-bg) !important;
+  border: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(var(--accent-rgb), 0.35);
+  color: var(--bs-body-bg) !important;
+}
+
+/* Nút outline với accent color */
+.btn-outline-accent {
+  border: 1px solid var(--bs-border-color);
+  color: var(--bs-body-color);
+  transition: all 0.3s;
+}
+
+.btn-outline-accent:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.05);
+}
+
+/* ===========================================
+   4. NAVBAR – Glassmorphism & Link animation
+   backdrop-filter không có trong Bootstrap
+   =========================================== */
+.navbar-glass {
+  background: rgba(10, 14, 23, 0.85) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--bs-border-color);
+  transition: box-shadow 0.3s;
+}
+
+.navbar-glass.scrolled {
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Gạch ngang dưới link khi hover/active */
+.navbar-glass .nav-link {
+  color: var(--bs-secondary-color) !important;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.navbar-glass .nav-link:hover,
+.navbar-glass .nav-link.active {
+  color: var(--accent) !important;
+}
+
+.navbar-glass .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  background: var(--gradient-primary);
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+.navbar-glass .nav-link:hover::after,
+.navbar-glass .nav-link.active::after {
+  width: 60%;
+}
+
+/* ===========================================
+   5. HERO – Orb nền, Typing cursor, Pulse dot
+   Các hiệu ứng animation Bootstrap không có
+   =========================================== */
+
+/* Quả cầu gradient mờ bay lơ lửng */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.25;
+  animation: orbFloat 8s ease-in-out infinite alternate;
+}
+
+.orb-1 { width: 500px; height: 500px; background: var(--accent);           top: -10%; left: -10%; }
+.orb-2 { width: 400px; height: 400px; background: var(--accent-secondary); bottom: -15%; right: -5%; animation-delay: 2s; }
+.orb-3 { width: 300px; height: 300px; background: var(--accent-blue);      top: 40%; left: 50%; animation-delay: 4s; }
+
+@keyframes orbFloat {
+  to { transform: translate(40px, -30px) scale(1.1); }
+}
+
+/* Chấm nhấp nháy trong hero tag */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+/* Con trỏ gõ chữ */
+.typing-cursor {
+  border-right: 2px solid var(--accent);
+}
+
+/* Code block – 3 nút header & syntax highlighting */
+.code-dot { width: 12px; height: 12px; border-radius: 50%; }
+.code-dot-red    { background: #ef4444; }
+.code-dot-yellow { background: #eab308; }
+.code-dot-green  { background: #22c55e; }
+
+.code-body .keyword { color: var(--accent-secondary); }
+.code-body .string  { color: var(--accent); }
+.code-body .comment { color: var(--bs-secondary-color); font-style: italic; }
+.code-body .prop    { color: var(--accent-pink); }
+.code-body .bracket { color: var(--bs-secondary-color); }
+
+/* ===========================================
+   6. ACCENT COLOR UTILITIES
+   Bootstrap không có các màu accent tuỳ chỉnh
+   =========================================== */
+.text-accent           { color: var(--accent) !important; }
+.text-accent-secondary { color: var(--accent-secondary) !important; }
+.bg-accent-subtle      { background: rgba(var(--accent-rgb), 0.1) !important; }
+.border-accent-subtle  { border-color: rgba(var(--accent-rgb), 0.25) !important; }
+
+/* ===========================================
+   7. SECTION LABEL – Gạch ngang trước tiêu đề
+   Pseudo-element Bootstrap không hỗ trợ
+   =========================================== */
+.section-label::before {
+  content: "";
+  display: inline-block;
+  width: 30px;
+  height: 2px;
+  background: var(--gradient-primary);
+  border-radius: 2px;
+}
+
+/* Đường ngăn cách giữa các section */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--bs-border-color), transparent);
+  border: none;
+  opacity: 1;
+}
+
+/* ===========================================
+   8. HOVER EFFECTS – Transform & Glow
+   Bootstrap không có hover transform utilities
+   =========================================== */
+.hover-lift {
+  transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  border-color: rgba(var(--accent-rgb), 0.3) !important;
+  box-shadow: 0 8px 25px rgba(var(--accent-rgb), 0.1);
+}
+
+.hover-slide {
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.hover-slide:hover {
+  transform: translateX(6px);
+  border-color: rgba(var(--accent-rgb), 0.25) !important;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Tech badge hover */
+.tech-badge {
+  transition: all 0.3s;
+  cursor: default;
+}
+
+.tech-badge:hover {
+  border-color: var(--accent) !important;
+  background: rgba(var(--accent-rgb), 0.08) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(var(--accent-rgb), 0.12);
+}
+
+/* ===========================================
+   9. FILTER BUTTONS
+   Active gradient state – Bootstrap không có
+   =========================================== */
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--bs-border-color);
+  color: var(--bs-secondary-color);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.filter-btn.active {
+  background: var(--gradient-primary);
+  border-color: transparent;
+  color: var(--bs-body-bg);
+  font-weight: 600;
+}
+
+/* ===========================================
+   10. PROJECT CARDS – Hover & Filter animation
+   Transform animation – Bootstrap không hỗ trợ
+   =========================================== */
+.project-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card:hover {
+  border-color: rgba(var(--accent-rgb), 0.3) !important;
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(var(--accent-rgb), 0.08);
+}
+
+/* Ảnh placeholder gradient – không có trong Bootstrap */
+.project-img { height: 200px; }
+.grad-1 { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); }
+.grad-2 { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
+.grad-3 { background: linear-gradient(135deg, #0d1b2a, #1b263b, #415a77); }
+.grad-4 { background: linear-gradient(135deg, #10002b, #240046, #3c096c); }
+
+/* Overlay xuất hiện khi hover */
+.project-overlay {
+  inset: 0;
+  background: rgba(var(--accent-rgb), 0.08);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+/* Tag công nghệ trên card */
+.project-tag {
+  background: rgba(var(--accent-rgb), 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(var(--accent-rgb), 0.15);
+}
+
+/* Link dự án */
+.project-link {
+  color: var(--bs-secondary-color);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.project-link:hover {
+  color: var(--accent);
+}
+
+/* Ẩn/Hiện mượt mà khi filter */
+.project-col {
+  transition: opacity 0.4s, transform 0.4s;
+}
+
+.project-col.hidden {
+  opacity: 0;
+  transform: scale(0.92);
+  position: absolute !important;
+  pointer-events: none;
+  height: 0 !important;
+  overflow: hidden;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* ===========================================
+   11. TIMELINE DỌC
+   Toàn bộ cấu trúc timeline Bootstrap không có
+   =========================================== */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+/* Đường kẻ dọc gradient */
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-secondary), transparent);
+  border-radius: 2px;
+}
+
+/* Chấm tròn trên timeline */
+.timeline-dot {
+  position: absolute;
+  left: -2rem;
+  top: 4px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--bs-body-bg);
+  border: 3px solid var(--accent);
+  z-index: 2;
+  transition: all 0.3s;
+}
+
+.timeline-item:hover .timeline-dot {
+  background: var(--accent);
+  box-shadow: 0 0 12px rgba(var(--accent-rgb), 0.5);
+}
+
+/* ===========================================
+   12. CONTACT – Focus ring & Info icon
+   =========================================== */
+.form-control:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.15) !important;
+}
+
+.contact-info-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+}
+
+.alert-success-custom {
+  background: rgba(var(--accent-rgb), 0.12);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  color: var(--accent);
+}
+
+/* ===========================================
+   13. FOOTER – Social icon hover
+   =========================================== */
+.social-icon {
+  transition: all 0.3s;
+}
+
+.social-icon:hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(var(--accent-rgb), 0.15);
+}
+
+/* ===========================================
+   14. SCROLL ANIMATIONS – Fade-In on scroll
+   IntersectionObserver + CSS transition
+   =========================================== */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===========================================
+   15. BACK TO TOP BUTTON
+   =========================================== */
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 48px;
+  height: 48px;
+  background: var(--gradient-primary);
+  border: none;
+  color: var(--bs-body-bg);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+  z-index: 999;
+  cursor: pointer;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(var(--accent-rgb), 0.35);
+}
+
+/* ===========================================
+   16. RESPONSIVE
+   =========================================== */
+@media (max-width: 575.98px) {
+  .project-img { height: 160px; }
+}
